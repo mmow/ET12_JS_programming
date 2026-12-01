@@ -6,35 +6,45 @@ import Cart from './components/cart';
 function App() {
   const[cart, setCart] = useState([]);
   // Find if the product is already in the cart
+  {/*find if the product is already in the cart */}
   const addToCart = (product) => {
-    const existingProduct = cart.find((item) => item.id === product.id);
-    if (existingProduct) {
-      // if the product is already in the cart, increase its quantity
-      setCart(
-        cart.map((item) =>{
-          if (item.id === product.id) {
-            return {...item, quantity: item.quantity + 1}
-        }
-        else{
-          return item;
-        }
-    })
-  )
-}
-    else {
-      // if the product is not in the cart, add it with quantity 1
-      setCart([...cart, {...product, quantity: 1}]);
-    }
-}
+    setCart((currentCart) => {
+      const existingProduct = currentCart.find((item) => item.id === product.id);
+      if (existingProduct) {
+        return currentCart.map((item) =>
+          item.id === product.id ? {...item, quantity: item.quantity + 1} : item
+        );
+      }
+
+      return [...currentCart, {...product, quantity: 1}];
+    });
+  };
+{/*remove the product from the cart */}
   const removeFromCart = (productId) => {
-    setCart(cart.filter((item) => item.id !== productId));
+    setCart((currentCart) => currentCart.filter((item) => item.id !== productId));
+  };
+
+  const changeQuantity = (productId, amount) => {
+    setCart((currentCart) =>
+      currentCart.map((item) =>
+        item.id === productId
+          ? {...item, quantity: Math.max(0, item.quantity + amount)}
+          : item
+      )
+    );
   };
 
   return (
     <div className="App">
         <h1 className='apptitle'>Welcome Mamtaz A Mow</h1>
       <Productlist addToCart={addToCart} />
-      <Cart cart={cart} onRemove={removeFromCart} />
+      <Cart
+        cart={cart}
+        onRemove={removeFromCart}
+        onIncrement={(productId) => changeQuantity(productId, 1)}
+        onDecrement={(productId) => changeQuantity(productId, -1)}
+        onReset={() => setCart([])}
+      />
     </div>
   );
 }
