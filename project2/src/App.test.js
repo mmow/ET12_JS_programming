@@ -27,7 +27,10 @@ test('updates cart quantities and removes products', () => {
 
   fireEvent.click(screen.getByRole('button', { name: 'Add Velvet Lip to bag' }));
   expect(screen.getByText(/Items in cart:/)).toHaveTextContent('1');
-  expect(screen.getByText('$28.00')).toBeInTheDocument();
+  expect(screen.getAllByText('$28.00').length).toBeGreaterThan(0);
+  expect(screen.getByText('Subtotal').nextSibling).toHaveTextContent('$28.00');
+  expect(screen.getByText('New York sales tax (8.16%)').nextSibling).toHaveTextContent('$2.28');
+  expect(screen.getByText('Total price').nextSibling).toHaveTextContent('$30.28');
 
   fireEvent.click(screen.getByRole('button', { name: 'Increase Velvet Lip quantity' }));
   expect(screen.getByText(/Items in cart:/)).toHaveTextContent('2');

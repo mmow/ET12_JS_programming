@@ -2,6 +2,9 @@ import '../App.css';
 
 const Cart = ({ cart, onRemove, onIncrement, onDecrement, onReset }) => {
     const itemCount = cart.reduce((total, item) => total + item.quantity, 0);
+    const subtotal = cart.reduce((total, item) => total + item.price * item.quantity, 0);
+    const salesTax = subtotal * 0.0816;
+    const totalPrice = subtotal + salesTax;
 
     return (
         <div className='cartsection'>
@@ -67,6 +70,20 @@ const Cart = ({ cart, onRemove, onIncrement, onDecrement, onReset }) => {
                     </div>
                 ))}
             </section>
+            <div className='cartsummary' aria-label='Cart totals'>
+                <p>
+                    <span>Subtotal</span>
+                    <strong>${subtotal.toFixed(2)}</strong>
+                </p>
+                <p>
+                    <span>New York sales tax (8.16%)</span>
+                    <strong>${salesTax.toFixed(2)}</strong>
+                </p>
+                <p className='carttotal'>
+                    <span>Total price</span>
+                    <strong>${totalPrice.toFixed(2)}</strong>
+                </p>
+            </div>
         </div>
     );
 };
