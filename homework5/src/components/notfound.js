@@ -1,37 +1,40 @@
-import React from 'react'; 
 
-import { Link } from 'react-router-dom'; 
+// Import React
+import React from 'react';
 
-  
+// Import Link to navigate back to the home page
+import { Link } from 'react-router-dom';
 
-const NotFound = () => { 
+// Create the NotFound component
+const NotFound = () => {
+  return (
+    // Main container for the error page
+    <div className="notfound-container">
 
-  return ( 
+      {/* Error message card */}
+      <div className="notfound-card">
 
-    <div className="notfound-container"> 
+        {/* Display 404 error code */}
+        <h1 className="error-code">404</h1>
 
-      <div className="notfound-card"> 
+        {/* Display error heading */}
+        <h2>Destination Not Found</h2>
 
-        <h1 className="error-code">404</h1> 
+        {/* Explain why the page cannot be found */}
+        <p>
+          Looks like you've wandered off the trail!
+          The page you are looking for doesn't exist or has moved.
+        </p>
 
-        <h2>Destination Not Found</h2> 
+        {/* Provide a link back to the home page */}
+        <Link to="/" className="home-btn">
+          Return to Home Page
+        </Link>
 
-        <p> 
+      </div>
+    </div>
+  );
+};
 
-          Looks like you've wandered off the trail! The page you are looking for doesn't exist or has moved. 
-
-        </p> 
-
-        <Link to="/" className="home-btn">Return to Home Page</Link> 
-
-      </div> 
-
-    </div> 
-
-  ); 
-
-}; 
-
-  
-
-export default NotFound; 
+// Export NotFound component
+export default NotFound;

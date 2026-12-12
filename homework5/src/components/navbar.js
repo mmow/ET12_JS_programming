@@ -1,58 +1,25 @@
-import React from 'react'; 
 
-import { Link, useLocation } from 'react-router-dom'; 
+import React from 'react';
+import { Link } from 'react-router-dom';
 
-  
+const Navbar = () => {
+  return (
+    <nav className="navbar">
 
-const Navbar = () => { 
+      {/* Website title */}
+      <h2>Travel Explorer</h2>
 
-  const location = useLocation(); 
+      {/* Navigation menu */}
+      <ul className="nav-links">
+        <li><Link to="/">Home</Link></li>
+        <li><Link to="/about">About</Link></li>
+        <li><Link to="/paris">Paris</Link></li>
+        <li><Link to="/london">London</Link></li>
+        <li><Link to="/tokyo">Tokyo</Link></li>
+      </ul>
 
-  
+    </nav>
+  );
+};
 
-  return ( 
-
-    <header className="navbar-container"> 
-
-      <div className="navbar-brand"> 
-
-        <span className="brand-logo">✈️</span> Horizon Travel 
-
-      </div> 
-
-      <nav className="nav-links"> 
-
-        <Link  
-
-          to="/"  
-             className={`nav-link ${location.pathname === '/' ? 'active' : ''}`} 
-
-        > 
-
-          Home 
-
-        </Link> 
-
-        <Link  
-
-          to="/about"  
-
-          className={`nav-link ${location.pathname === '/about' ? 'active' : ''}`} 
-
-        > 
-
-          About Us 
-
-        </Link> 
-
-      </nav> 
-
-    </header> 
-
-  ); 
-
-}; 
-
-  
-
-export default Navbar; 
+export default Navbar;

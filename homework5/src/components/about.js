@@ -1,83 +1,37 @@
-import React from 'react'; 
 
-  
+// Import React
+import React from 'react';
 
-const About = () => { 
+// Create the About component
+const About = () => {
+  return (
+    // Main About page container
+    <div className="about-container">
 
-  return ( 
+      {/* About page heading */}
+      <h1>About Us</h1>
 
-    <div className="page-container"> 
+      {/* Introduction to the website */}
+      <p>
+        Welcome to Travel Explorer!
+        Our website helps visitors discover beautiful
+        destinations around the world.
+      </p>
 
-      <div className="about-header"> 
+      {/* Explain the purpose of the website */}
+      <section className="about-section">
+        <h2>Our Mission</h2>
 
-        <h1>About Horizon Travel</h1> 
+        <p>
+          Our mission is to inspire people to explore
+          new places, experience different cultures,
+          and learn about exciting destinations.
+        </p>
+      </section>
 
-        <p>Connecting travelers to extraordinary destinations worldwide since 2015.</p> 
+    </div>
+  );
+};
 
-      </div> 
-
-  
-
-      <div className="about-flex"> 
-
-        <div className="about-text"> 
-
-          <h2>Our Philosophy</h2> 
-
-          <p> 
-
-            At Horizon Travel, we believe travel is more than visiting new places—it is about  
-
-            broadening perspectives, supporting local communities, and building lasting memories. 
-
-          </p> 
-
-          <p> 
-
-            Our dedicated team handles every detail, ensuring seamless booking and  
-
-            unmatched travel comfort from takeoff to landing. 
-
-          </p> 
-
-        </div> 
-
-        <div className="stats-box"> 
-
-          <div className="stat-item"> 
-
-            <h3>50+</h3> 
-
-            <p>Countries Covered</p> 
-
-          </div> 
-
-          <div className="stat-item"> 
-
-            <h3>12,000+</h3> 
-
-            <p>Happy Travelers</p> 
-
-          </div> 
-
-          <div className="stat-item"> 
-
-            <h3>24/7</h3> 
-
-            <p>Customer Support</p> 
-
-          </div> 
-
-        </div> 
-
-      </div> 
-
-    </div> 
-
-  ); 
-
-}; 
-
-  
-
-export default About; 
+// Export About component
+export default About;

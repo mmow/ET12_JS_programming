@@ -1,10 +1,17 @@
+import { useState } from 'react';
 import '../App.css';
 
 const Cart = ({ cart, onRemove, onIncrement, onDecrement, onReset }) => {
+    const [checkoutOpen, setCheckoutOpen] = useState(false);
+    const [checkoutMessage, setCheckoutMessage] = useState('');
     const itemCount = cart.reduce((total, item) => total + item.quantity, 0);
     const subtotal = cart.reduce((total, item) => total + item.price * item.quantity, 0);
     const salesTax = subtotal * 0.0816;
     const totalPrice = subtotal + salesTax;
+    const handleCheckoutSubmit = (event) => {
+        event.preventDefault();
+        setCheckoutMessage('Your details were not submitted. Payment checkout is not configured yet.');
+    };
 
     return (
         <div className='cartsection'>
@@ -83,6 +90,61 @@ const Cart = ({ cart, onRemove, onIncrement, onDecrement, onReset }) => {
                     <span>Total price</span>
                     <strong>${totalPrice.toFixed(2)}</strong>
                 </p>
+                {!checkoutOpen || itemCount === 0 ? (
+                    <button
+                        type='button'
+                        className='checkout-button'
+                        disabled={itemCount === 0}
+                        onClick={() => {
+                            setCheckoutMessage('');
+                            setCheckoutOpen(true);
+                        }}
+                    >
+                        Checkout <span aria-hidden='true'>→</span>
+                    </button>
+                ) : (
+                    <form
+                        className='checkout-form'
+                        aria-label='Checkout details'
+                        onSubmit={handleCheckoutSubmit}
+                    >
+                        <h2>Fill in your data, please</h2>
+                        <label htmlFor='checkout-name'>
+                            Full name
+                            <input id='checkout-name' name='name' autoComplete='name' required />
+                        </label>
+                        <label htmlFor='checkout-email'>
+                            Email
+                            <input id='checkout-email' name='email' type='email' autoComplete='email' required />
+                        </label>
+                        <label htmlFor='checkout-address'>
+                            Street address
+                            <input id='checkout-address' name='address' autoComplete='street-address' required />
+                        </label>
+                        <label htmlFor='checkout-city'>
+                            City
+                            <input id='checkout-city' name='city' autoComplete='address-level2' required />
+                        </label>
+                        <label htmlFor='checkout-postal-code'>
+                            ZIP code
+                            <input id='checkout-postal-code' name='postalCode' autoComplete='postal-code' required />
+                        </label>
+                        <button type='submit' className='checkout-button'>
+                            Continue <span aria-hidden='true'>→</span>
+                        </button>
+                        <button
+                            type='button'
+                            className='checkout-cancel'
+                            onClick={() => {
+                                setCheckoutMessage('');
+                                setCheckoutOpen(false);
+                            }}
+                        >
+                            Back to cart
+                        </button>
+                        {checkoutMessage && <p className='checkout-message' role='status'>{checkoutMessage}</p>}
+                    </form>
+                )}
             </div>
         </div>
     );

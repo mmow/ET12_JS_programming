@@ -1,69 +1,69 @@
+
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-const Home = () => {
+function Home() {
   return (
-    <div className="page-container">
-      <section className="hero-banner">
-        <h1>Explore the World with Horizon</h1>
-        <p>
-          Curated travel destinations, effortless planning, and unforgettable
-          experiences.
-        </p>
-        <Link to="/about">Discover Our Mission</Link>
-      </section>
+    <div className="home-container">
 
-      <section className="content-section">
-        <h2 className="section-title">Popular Destinations</h2>
-        <div className="grid-container">
-          <div className="card">
-            <img
-              src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80"
-              alt="Tropical Paradise"
-              className="card-img"
-            />
-            <div className="card-body">
-              <h3>Tropical Escapes</h3>
-              <p>
-                Relax on pristine white sand beaches with transparent turquoise
-                waters.
-              </p>
-            </div>
-          </div>
+      <h1>Welcome to Travel Explorer</h1>
 
-          <div className="card">
-            <img
-              src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80"
-              alt="Mountain Expedition"
-              className="card-img"
-            />
-            <div className="card-body">
-              <h3>Alpine Adventures</h3>
-              <p>
-                Trek through scenic mountain peaks and breathtaking hiking
-                trails.
-              </p>
-            </div>
-          </div>
+      <p>
+        Discover amazing destinations around the world and
+        explore different cultures and attractions.
+      </p>
 
-          <div className="card">
-            <img
-              src="https://images.unsplash.com/photo-1477959858617-67f30ac4ce78?auto=format&fit=crop&w=600&q=80"
-              alt="Cultural Cities"
-              className="card-img"
-            />
-            <div className="card-body">
-              <h3>Cultural Hubs</h3>
-              <p>
-                Immerse yourself in rich history, architecture, and local
-                cuisine.
-              </p>
-            </div>
-          </div>
+      <h2>Explore Our Destinations</h2>
+
+      <p>
+        Visit Paris, London, and Tokyo to discover exciting
+        places and unforgettable experiences.
+      </p>
+
+      <div className="destination-cards">
+
+        {/* Paris Card */}
+        <div className="destination-card">
+          <img
+            src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600"
+            alt="Paris"
+          />
+          <h3>Paris</h3>
+          <p>Discover the romance and beauty of France.</p>
+          <Link to="/paris" className="explore-button">
+            Explore Paris →
+          </Link>
         </div>
-      </section>
+
+        {/* London Card */}
+        <div className="destination-card">
+          <img
+            src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600"
+            alt="London"
+          />
+          <h3>London</h3>
+          <p>Explore historic landmarks and city life.</p>
+          <Link to="/london" className="explore-button">
+            Explore London →
+          </Link>
+        </div>
+
+        {/* Tokyo Card */}
+        <div className="destination-card">
+          <img
+            src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600"
+            alt="Tokyo"
+          />
+          <h3>Tokyo</h3>
+          <p>Experience modern Japan and its traditions.</p>
+          <Link to="/tokyo" className="explore-button">
+            Explore Tokyo →
+          </Link>
+        </div>
+
+      </div>
     </div>
   );
-};
+}
 
 export default Home;
