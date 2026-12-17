@@ -9,6 +9,7 @@ import Shop from './pages/Shop';
 import OurStory from './pages/OurStory';
 import Journal from './pages/Journal';
 import CreateAccount from './pages/CreateAccount';
+import CheckoutResult from './pages/CheckoutResult';
 
 function App() {
   const [cart, setCart] = useState(() => {
@@ -24,6 +25,7 @@ function App() {
   const getPageFromPath = () => {
     const path = window.location.pathname;
     if (path === '/cart') return 'cart';
+    if (path === '/checkout/success') return 'checkout-success';
     if (path === '/our-story') return 'our-story';
     if (path === '/journal') return 'journal';
     if (path === '/create-account') return 'create-account';
@@ -142,6 +144,8 @@ function App() {
             onReset={() => setCart([])}
           />
         </main>
+      ) : page === 'checkout-success' ? (
+        <CheckoutResult onNavigate={navigateTo} onPaymentConfirmed={setCart} />
       ) : page === 'our-story' ? (
         <OurStory />
       ) : page === 'journal' ? (
@@ -150,7 +154,6 @@ function App() {
         <CreateAccount />
       ) : (
         <Shop
-          onAddToCart={addToCart}
           onAddAllToCart={addAllToCart}
           onViewProduct={setSelectedProduct}
         />

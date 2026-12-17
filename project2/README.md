@@ -11,6 +11,17 @@ In the project directory, you can run:
 Runs the app in the development mode.\
 Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 
+## Stripe checkout
+
+The checkout sends customers to Stripe Checkout to enter credit or debit card details. Card numbers are never collected or stored by this React app. The backend creates Checkout Sessions using server-side product prices; never put a Stripe secret key in a `REACT_APP_*` variable.
+
+1. Enable Stripe Checkout and obtain a Stripe **test** secret key.
+2. In one terminal run `STRIPE_SECRET_KEY=sk_test_your_key APP_URL=http://localhost:3000 npm run server`.
+3. In a second terminal run `npm start`.
+4. Add products to the cart and submit the checkout form. Stripe redirects back to the app, which verifies the session before confirming payment.
+
+Use Stripe's test-mode card details to exercise the hosted payment form. The backend currently charges the cart's existing fixed 8.16% New York tax. Confirm the correct tax rules and shipping charges for your business before accepting live payments. For production order fulfillment, add a verified Stripe webhook; a browser redirect alone is not a reliable fulfillment signal.
+
 The page will reload when you make changes.\
 You may also see any lint errors in the console.
 

@@ -1,6 +1,6 @@
 import products from '../Data/products';
 
-const Shop = ({ onAddToCart, onAddAllToCart, onViewProduct }) => {
+const Shop = ({ onAddAllToCart, onViewProduct }) => {
     return (
         <main id="top">
             <section className="hero">
@@ -49,7 +49,7 @@ const Shop = ({ onAddToCart, onAddAllToCart, onViewProduct }) => {
                                 <img src={product.image} alt={product.name} />
                                 <button
                                     type="button"
-                                    onClick={() => onAddToCart(product)}
+                                    onClick={() => onViewProduct(product)}
                                     aria-label={`Add ${product.name} to bag`}
                                 >
                                     Add to bag

@@ -1,9 +1,15 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
 
+const originalFetch = global.fetch;
+
 beforeEach(() => {
   window.localStorage.clear();
   window.history.pushState({}, '', '/');
+});
+
+afterEach(() => {
+  global.fetch = originalFetch;
 });
 
 test('renders the beauty storefront', () => {
@@ -18,12 +24,13 @@ test('renders the beauty storefront', () => {
 test('opens the selected product details and adds that product to the bag', () => {
   render(<App />);
 
-  fireEvent.click(screen.getByRole('button', { name: 'View details for Soft Focus' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Add Soft Focus to bag' }));
 
   const dialog = screen.getByRole('dialog');
   expect(dialog).toHaveTextContent('Soft Focus');
   expect(dialog).toHaveTextContent('Mineral glow serum');
   expect(dialog).toHaveTextContent('$38');
+  expect(screen.getByRole('button', { name: 'Shopping cart, 0 items' })).toHaveTextContent('0');
 
   fireEvent.click(screen.getByRole('button', { name: 'Add to bag' }));
 
@@ -55,7 +62,7 @@ test('adds every product to the bag', () => {
   expect(screen.getAllByRole('button', { name: /^Remove$/ })).toHaveLength(6);
 });
 
-test('updates cart quantities and removes products', () => {
+test('starts secure checkout and updates cart quantities', async () => {
   render(<App />);
 
   fireEvent.click(screen.getByRole('button', { name: 'Add Velvet Lip to bag' }));
@@ -70,14 +77,27 @@ test('updates cart quantities and removes products', () => {
   expect(screen.getByText('Total price').nextSibling).toHaveTextContent('$30.28');
 
   fireEvent.click(screen.getByRole('button', { name: /checkout/i }));
+  expect(screen.getByRole('dialog')).toHaveAttribute('aria-labelledby', 'checkout-modal-title');
   expect(screen.getByRole('heading', { name: 'Fill in your data, please' })).toBeInTheDocument();
+  expect(within(screen.getByRole('dialog')).getByText('$30.28')).toBeInTheDocument();
   fireEvent.change(screen.getByLabelText('Full name'), { target: { value: 'Ada Lovelace' } });
   fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'ada@example.com' } });
   fireEvent.change(screen.getByLabelText('Street address'), { target: { value: '1 Main Street' } });
   fireEvent.change(screen.getByLabelText('City'), { target: { value: 'New York' } });
   fireEvent.change(screen.getByLabelText('ZIP code'), { target: { value: '10001' } });
+  global.fetch = jest.fn().mockResolvedValue({
+    ok: false,
+    json: async () => ({ error: 'Stripe checkout is not configured on the server.' }),
+  });
   fireEvent.submit(screen.getByRole('form', { name: 'Checkout details' }));
-  expect(screen.getByRole('status')).toHaveTextContent('Payment checkout is not configured');
+  expect(await screen.findByRole('status')).toHaveTextContent('Stripe checkout is not configured');
+  expect(global.fetch).toHaveBeenCalledWith('/api/create-checkout-session', expect.objectContaining({
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+  }));
+  expect(screen.queryByLabelText(/card number/i)).not.toBeInTheDocument();
+  fireEvent.keyDown(document, { key: 'Escape' });
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
   fireEvent.click(screen.getByRole('button', { name: 'Increase Velvet Lip quantity' }));
   expect(screen.getByText(/Items in cart:/)).toHaveTextContent('2');
